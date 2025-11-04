@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* LaunchDarkly-inspired dark theme with vibrant accents */
+    --background: 220 15% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 15% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 15% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    /* LaunchDarkly blue accent */
+    --primary: 237 49% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 237 49% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 237 49% 62%;
+
+    --radius: 0.5rem;
+
+    /* Extended color palette */
+    --blue: 237 49% 62%;
+    --cyan: 187 85% 60%;
+    --teal: 172 66% 50%;
+    --purple: 257 63% 62%;
+    --pink: 333 71% 59%;
+    --magenta: 318 81% 58%;
+    --green: 142 71% 45%;
+    --lime: 84 81% 44%;
+    --orange: 27 96% 61%;
+    
+    /* Gradient colors */
+    --gradient-blue-start: 237 49% 62%;
+    --gradient-blue-end: 187 85% 60%;
+    --gradient-purple-start: 257 63% 62%;
+    --gradient-purple-end: 318 81% 58%;
+    --gradient-green-start: 142 71% 45%;
+    --gradient-green-end: 84 81% 44%;
+
+    /* Sidebar styling */
+    --sidebar-background: 220 15% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 237 49% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 237 49% 62%;
+
+    /* Code block styling */
+    --code-background: 220 15% 8%;
+    --code-foreground: 0 0% 95%;
+  }
+}
+
+@layer utilities {
+  /* Gradient utilities */
+  .gradient-blue {
+    background: linear-gradient(135deg, hsl(var(--gradient-blue-start)), hsl(var(--gradient-blue-end)));
+  }
+  
+  .gradient-purple {
+    background: linear-gradient(135deg, hsl(var(--gradient-purple-start)), hsl(var(--gradient-purple-end)));
+  }
+  
+  .gradient-green {
+    background: linear-gradient(135deg, hsl(var(--gradient-green-start)), hsl(var(--gradient-green-end)));
+  }
+  
+  .gradient-blue-to-teal {
+    background: linear-gradient(135deg, hsl(var(--blue)), hsl(var(--teal)));
+  }
+  
+  .gradient-purple-to-pink {
+    background: linear-gradient(135deg, hsl(var(--purple)), hsl(var(--pink)));
+  }
+  
+  /* Animated gradient */
+  .gradient-animated {
+    background: linear-gradient(270deg, 
+      hsl(var(--blue)), 
+      hsl(var(--purple)), 
+      hsl(var(--pink))
+    );
+    background-size: 600% 600%;
+    animation: gradient-shift 15s ease infinite;
+  }
+  
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  /* Glow effects */
+  .glow-blue {
+    box-shadow: 0 0 20px hsl(var(--blue) / 0.3);
+  }
+  
+  .glow-purple {
+    box-shadow: 0 0 20px hsl(var(--purple) / 0.3);
+  }
+  
+  .glow-pink {
+    box-shadow: 0 0 20px hsl(var(--pink) / 0.3);
+  }
+  
+  .glow-green {
+    box-shadow: 0 0 20px hsl(var(--green) / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
